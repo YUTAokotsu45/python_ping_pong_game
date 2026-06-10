@@ -90,8 +90,8 @@ rect_1 = pygame.Rect(map_size, 30, 10, 100)
 rect_2 = pygame.Rect(win.get_width() - (map_size + 10), 30, 10, 100)
 rect_ball = pygame.Rect(win.get_width() // 2, win.get_height() // 2, 15, 15)
 
-player_1 = Player_class(rect_1, win, (255, 255, 255), 5)
-player_2 = Player_class(rect_2, win, (255, 255, 255), 5)
+player_1 = Player_class(rect_1, win, (255, 255, 255), 7)
+player_2 = Player_class(rect_2, win, (255, 255, 255), 7)
 
 HitBox_top = []
 HitBox_bot = []
@@ -111,6 +111,8 @@ for y, row in enumerate(map_grid):
                 HitBoxWin2.append(pygame.Rect(x * map_size, y * map_size, map_size, map_size))
 
 run = True
+started = False
+onced = 0
 
 while run:
     fps.tick(60)
@@ -124,11 +126,18 @@ while run:
     player_1.keys_mouveset(pygame.K_s, pygame.K_z, map_size, win.get_height() - rect_1.height - map_size)
     player_2.keys_mouveset(pygame.K_DOWN, pygame.K_UP, map_size, win.get_height() - rect_2.height - map_size)
 
-    LogicBall_moves(rect_ball, win)
+    key = pygame.key.get_pressed()
+
+    if key[pygame.K_SPACE] and onced == 0:
+        started = True
+        onced += 1
+
+    match started:
+        case True: LogicBall_moves(rect_ball, win)
 
     player_1.drawing_on_screen()
     player_2.drawing_on_screen()
-    pygame.draw.rect(win, (0, 255, 0), rect_ball)
+    pygame.draw.rect(win, (0, 0, 255), rect_ball)
 
     pygame.display.update()
 
